@@ -3,28 +3,7 @@
 This Terraform project deploys private EC2 instances across 3 Availability Zones in `ap-southeast-1` and enables secure shell access via **AWS Systems Manager (SSM) Session Manager** over **AWS PrivateLink (VPC Interface Endpoints)** — with **no Internet Gateway, no NAT Gateway, no public IP addresses, no SSH port 22, and no SSH key pairs**.
 
 ## Architecture
-
-```text
-User Laptop (AWS CLI + session-manager-plugin)
-   │  (IAM Authentication / HTTPS)
-   ▼
-AWS Systems Manager Control Plane
-   │  (AWS PrivateLink - stays inside AWS network)
-   ▼
-frontend-vpc (10.0.0.0/16) — No IGW, No NAT Gateway
-   ├── Private Subnets (3 AZs: 10.0.253.0/24, 10.0.254.0/24, 10.0.255.0/24)
-   │     ├── VPC Interface Endpoints (private_dns_enabled = true)
-   │     │     ├── com.amazonaws.ap-southeast-1.ssm
-   │     │     ├── com.amazonaws.ap-southeast-1.ssmmessages
-   │     │     └── com.amazonaws.ap-southeast-1.ec2messages
-   │     │        ▲
-   │     │        │ TCP 443 (Least-privilege SG-to-SG egress only)
-   │     └── Private EC2 Instances (Ubuntu 24.04 LTS, t2.micro)
-   │           ├── frontend-private-instance01 (AZ 1)
-   │           ├── frontend-private-instance02 (AZ 2)
-   │           └── frontend-private-instance03 (AZ 3)
-   └── ✗ Internet (no route)
-```
+Working in Progress
 
 ## Project Structure
 
